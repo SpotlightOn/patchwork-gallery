@@ -1,0 +1,34 @@
+{
+	"apiVersion": 3,
+	"name": "patchwork-gallery/mosaic-grid",
+	"version": "0.1.0",
+	"title": "Mosaic Grid",
+	"category": "media",
+	"icon": "format-gallery",
+	"description": "Responsive mosaic grid of images with irregular tile shapes.",
+	"keywords": [ "gallery", "grid", "mosaic", "images" ],
+	"textdomain": "patchwork-gallery",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"className": true
+	},
+	"attributes": {
+		"tileSize": {
+			"type": "number",
+			"default": 130
+		},
+		"gap": {
+			"type": "number",
+			"default": 10
+		},
+		"randomness": {
+			"type": "number",
+			"default": 20
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

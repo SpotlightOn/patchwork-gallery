@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"target": "es2020",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"lib": [ "dom", "dom.iterable", "es2020" ],
+		"jsx": "react-jsx",
+		"isolatedModules": true,
+		"resolveJsonModule": true,
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"types": [ "vitest/globals" ],
+		"forceConsistentCasingInFileNames": true
+	},
+	"include": [ "src" ]
+}

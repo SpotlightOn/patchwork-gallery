@@ -1,0 +1,57 @@
+name: CI
+
+on:
+    push:
+        branches: ['main']
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    php-lint:
+        name: PHP lint
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  tools: composer:v2
+
+            - name: Install PHP dependencies
+              run: composer install --no-interaction --prefer-dist --no-progress
+
+            - name: Pint lint
+              run: composer run lint
+
+    js-quality:
+        name: JS quality
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+
+            - name: Setup pnpm and Node.js
+              uses: pnpm/setup@v3
+              with:
+                  cache: true
+                  require-lockfile: true
+
+            - name: Lint JS
+              run: pnpm run lint:js
+
+            - name: Lint CSS
+              run: pnpm run lint:css
+
+            - name: Typecheck
+              run: pnpm run typecheck
+
+            - name: Unit tests (Vitest)
+              run: pnpm run test:coverage

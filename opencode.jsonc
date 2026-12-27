@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "wordpress": {
+        "type": "local",
+        "command": [
+          "ddev",
+          "wp",
+          "mcp-adapter",
+          "serve",
+          "--server=mcp-adapter-default-server",
+          "--user=admin"
+        ]
+      }
+    }
+  }
+}

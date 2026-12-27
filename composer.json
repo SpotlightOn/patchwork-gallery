@@ -1,0 +1,33 @@
+{
+    "name": "patchwork-gallery/patchwork-gallery",
+    "description": "Grid gallery plugin for WordPress.",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "SpotlightOn",
+            "homepage": "https://github.com/SpotlightOn"
+        }
+    ],
+    "keywords": [
+        "wordpress",
+        "plugin",
+        "gutenberg",
+        "block",
+        "gallery",
+        "grid"
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.32"
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "lint:fix": "pint"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

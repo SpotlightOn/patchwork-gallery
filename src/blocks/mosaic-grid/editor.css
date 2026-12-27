@@ -1,0 +1,13 @@
+/*
+ * Editor-only: give the empty block a visible drop target.
+ */
+
+.wp-block-patchwork-gallery-mosaic-grid:has(> .block-editor-media-placeholder:only-child),
+.wp-block-gallery.pgallery-mosaic-grid:has(> .block-editor-media-placeholder:only-child) {
+	min-height: calc(2 * var(--s));
+	border: 1px dashed currentcolor;
+}
+
+.wp-block-gallery.pgallery-mosaic-grid > .block-editor-media-placeholder {
+	grid-column: 1 / -1;
+}
