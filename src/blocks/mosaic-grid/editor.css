@@ -7,13 +7,9 @@
  */
 
 .wp-block-patchwork-gallery-mosaic-grid > .block-editor-inner-blocks,
-.wp-block-patchwork-gallery-mosaic-grid
-	> .block-editor-inner-blocks
-	> .block-editor-block-list__layout,
+.wp-block-patchwork-gallery-mosaic-grid > .block-editor-inner-blocks > .block-editor-block-list__layout,
 .wp-block-gallery.pgallery-mosaic-grid > .block-editor-inner-blocks,
-.wp-block-gallery.pgallery-mosaic-grid
-	> .block-editor-inner-blocks
-	> .block-editor-block-list__layout {
+.wp-block-gallery.pgallery-mosaic-grid > .block-editor-inner-blocks > .block-editor-block-list__layout {
 	display: contents;
 }
 

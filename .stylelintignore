@@ -1,0 +1,4 @@
+# Mirrors @wordpress/scripts' default ignore list, plus local scratch dirs.
+build
+vendor
+WORKX/
