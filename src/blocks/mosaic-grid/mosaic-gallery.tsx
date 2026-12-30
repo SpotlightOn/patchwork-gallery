@@ -161,7 +161,7 @@ export default function registerGalleryVariation(): void {
 	);
 
 	registerBlockVariation( GALLERY_BLOCK_NAME, {
-		name: 'patchwork-gallery-mosaic-grid',
+		name: 'mosaic-grid',
 		title: __( 'Mosaic Grid', 'patchwork-gallery' ),
 		description: __(
 			'Responsive mosaic grid of images with irregular tile shapes.',

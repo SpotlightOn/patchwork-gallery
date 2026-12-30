@@ -1,9 +1,35 @@
 /*
- * Editor-only: give the empty block a visible drop target.
+ * Editor-only: inner blocks add wrapper elements that would become the grid's
+ * only child, stacking the tiles vertically. Lift both wrappers with
+ * display:contents so the tiles become grid items of the block wrapper, the
+ * same way they are on the frontend. The tile selectors for this structure
+ * live in style.css.
  */
 
-.wp-block-patchwork-gallery-mosaic-grid:has(> .block-editor-media-placeholder:only-child),
-.wp-block-gallery.pgallery-mosaic-grid:has(> .block-editor-media-placeholder:only-child) {
+.wp-block-patchwork-gallery-mosaic-grid > .block-editor-inner-blocks,
+.wp-block-patchwork-gallery-mosaic-grid
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout,
+.wp-block-gallery.pgallery-mosaic-grid > .block-editor-inner-blocks,
+.wp-block-gallery.pgallery-mosaic-grid
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout {
+	display: contents;
+}
+
+/* The editor writes height:auto inline on the image and core ships
+   .wp-block-image img { height: auto }; both beat the tile rule in
+   style.css, so the image would not fill its tile. */
+
+.wp-block-patchwork-gallery-mosaic-grid figure.wp-block-image img,
+.wp-block-gallery.pgallery-mosaic-grid figure.wp-block-image img {
+	height: 100% !important;
+}
+
+/* Give the empty block a visible drop target. */
+
+.wp-block-patchwork-gallery-mosaic-grid:has(> .block-editor-media-placeholder),
+.wp-block-gallery.pgallery-mosaic-grid:has(> .block-editor-media-placeholder) {
 	min-height: calc(2 * var(--s));
 	border: 1px dashed currentcolor;
 }

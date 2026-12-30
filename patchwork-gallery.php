@@ -84,4 +84,5 @@ function render_mosaic_grid_gallery(string $block_content, array $block): string
 
     return $processor->get_updated_html();
 }
-add_filter('render_block_core_gallery', __NAMESPACE__ . '\render_mosaic_grid_gallery', 10, 2);
+// The hook name uses the block name with a slash: render_block_core/gallery.
+add_filter('render_block_core/gallery', __NAMESPACE__ . '\render_mosaic_grid_gallery', 10, 2);

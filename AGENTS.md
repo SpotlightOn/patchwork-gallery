@@ -1,5 +1,11 @@
 # AGENTS.md
 
+## Environment
+
+- This repo is a **single plugin** inside a DDEV WordPress installation. The DDEV/WordPress root is `jdfse/`; WordPress core runs at `jdfse/web/wp/`, plugins at `jdfse/web/app/plugins/`.
+- Run all WordPress/composer/pnpm commands through `ddev` (e.g. `ddev wp`, `ddev composer`, `ddev pnpm`), from anywhere inside the `jdfse/` installation. Never use a global `wp` binary and never edit `web/wp/`.
+- The OpenCode `wordpress` MCP server connects locally through the mcp-adapter plugin: `ddev wp mcp-adapter serve --server=mcp-adapter-default-server --user=admin`. It only works while DDEV is running; after a DDEV restart the MCP server must be restarted/reconnected in OpenCode.
+
 ## Language
 
 English only, always.
