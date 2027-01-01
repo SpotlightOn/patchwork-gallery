@@ -15,7 +15,7 @@ import MosaicGridControls, {
 } from './controls';
 
 const GALLERY_BLOCK_NAME = 'core/gallery';
-const MOSAIC_GRID_NAMESPACE = 'patchwork-gallery/mosaic-grid';
+export const MOSAIC_GRID_NAMESPACE = 'patchwork-gallery/mosaic-grid';
 const MOSAIC_GRID_CLASS_NAME = 'pgallery-mosaic-grid';
 
 type GalleryAttributes = Partial< MosaicGridAttributes > & {
@@ -35,7 +35,9 @@ type GalleryBlockListBlockProps = {
 	};
 };
 
-function isMosaicGridGallery( attributes: Record< string, unknown > ): boolean {
+export function isMosaicGridGallery(
+	attributes: Record< string, unknown >
+): boolean {
 	const layout = attributes.layout as { type?: string } | undefined;
 
 	return (
@@ -177,7 +179,11 @@ export default function registerGalleryVariation(): void {
 		],
 		attributes: {
 			namespace: MOSAIC_GRID_NAMESPACE,
-			layout: { type: 'default' },
+			// Official opt-out of the in-between inserter (the hover ruler
+			// with the "+" between images): core's use-in-between-inserter
+			// skips containers whose layout has isManualPlacement. Inert
+			// without layout type "grid".
+			layout: { type: 'default', isManualPlacement: true },
 			tileSize: DEFAULT_TILE_SIZE,
 			gap: DEFAULT_GAP,
 			randomness: DEFAULT_RANDOMNESS,

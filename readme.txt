@@ -4,7 +4,7 @@ Contributors: wpdynamics
 Tags: gallery, grid, gutenberg
 Requires at least: 6.6
 Tested up to: 7.1
-Requires PHP: 8.3
+Requires PHP: 8.4
 Stable tag: 0.1.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT

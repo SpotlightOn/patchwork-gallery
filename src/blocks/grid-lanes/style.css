@@ -1,0 +1,49 @@
+/*
+ * Grid Lanes gallery variation: CSS masonry with `display: grid-lanes`
+ * (native in Safari), polyfilled by the `grid-lanes-polyfill` npm package
+ * (patched, see patches/) on the frontend and in the editor canvas.
+ *
+ * The lane template and gap are written inline as literal values (PHP on the
+ * frontend, BlockListBlock in the editor). They must not be repeated with var()
+ * in this rule: the polyfill reads computed values for anything not parsed
+ * from raw declarations. `--grid-lanes-polyfill` is the polyfill's discovery
+ * hook, because browsers drop the unknown `display` value at parse time.
+ */
+
+.wp-block-gallery.pgallery-grid-lanes {
+	--grid-lanes-polyfill: 1;
+	display: grid-lanes;
+}
+
+/* Without native support and without the polyfill (no JS), fall back to a
+   regular grid instead of stacked images. */
+
+@supports not (display: grid-lanes) {
+
+	.wp-block-gallery.pgallery-grid-lanes {
+		display: grid;
+	}
+}
+
+/* Descendant selector: the editor wraps each image block in an extra
+   `display: contents` element, so child selectors would not reach the
+   figures there. */
+.wp-block-gallery.pgallery-grid-lanes figure.wp-block-image {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.wp-block-gallery.pgallery-grid-lanes figure.wp-block-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* The polyfill positions the caption absolutely below the lanes, so its
+   default margins must not shift it out of the container. */
+.wp-block-gallery.pgallery-grid-lanes .blocks-gallery-caption {
+	grid-column: 1 / -1;
+	margin: 0;
+	text-align: center;
+}

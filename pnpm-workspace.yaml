@@ -65,3 +65,5 @@ minimumReleaseAgeExclude:
     - '@wordpress/vips@4.1.0'
     - '@wordpress/warning@3.55.0'
     - '@wordpress/worker-threads@1.15.0'
+patchedDependencies:
+  grid-lanes-polyfill@1.1.1: patches/grid-lanes-polyfill@1.1.1.patch

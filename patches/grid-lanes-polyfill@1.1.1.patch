@@ -1,0 +1,177 @@
+diff --git a/grid-lanes-polyfill.js b/grid-lanes-polyfill.js
+--- a/grid-lanes-polyfill.js
++++ b/grid-lanes-polyfill.js
+@@ -22,6 +22,12 @@
+  * @author Simon Willison
+  * @author ninjamar
+  * @license MIT
++ *
++ * Local adaptations for patchwork-gallery (marked below): layout items are
++ * only `.wp-block-image` blocks (through `display: contents` wrappers), the
++ * gallery caption is placed full width below the lanes, and horizontal
++ * (rows) lanes are sized against the container width so the layout is the
++ * vertical waterfall rotated by 90 degrees (this also makes `fr` rows work).
+  */
+ 
+ // ============================================================================
+@@ -290,6 +296,47 @@
+   return lanes.map((l) => l.size);
+ }
+ 
++/**
++ * Local adaptation (patchwork-gallery): resolve the effective layout items.
++ * Block editor inner block wrappers use `display: contents` and are flattened
++ * here; only `.wp-block-image` blocks are lane items, so the gallery caption
++ * and the editor appender/inserter wrappers are skipped.
++ */
++function getLayoutItems(container) {
++  const items = [];
++  const visit = (parent) => {
++    for (const child of parent.children) {
++      if (child.nodeType !== Node.ELEMENT_NODE) continue;
++      if (child.matches(".wp-block-image")) {
++        items.push(child);
++      } else if (window.getComputedStyle(child).display === "contents") {
++        visit(child);
++      }
++    }
++  };
++  visit(container);
++  return items;
++}
++
++/**
++ * Local adaptation (patchwork-gallery): find the gallery caption, also
++ * through `display: contents` wrappers.
++ */
++function getGalleryCaption(container) {
++  const visit = (parent) => {
++    for (const child of parent.children) {
++      if (child.nodeType !== Node.ELEMENT_NODE) continue;
++      if (child.matches(".blocks-gallery-caption")) return child;
++      if (window.getComputedStyle(child).display === "contents") {
++        const caption = visit(child);
++        if (caption) return caption;
++      }
++    }
++    return null;
++  };
++  return visit(container);
++}
++
+ // ============================================================================
+ // STYLE & ITEM UTILITIES
+ // ============================================================================
+@@ -538,11 +585,9 @@
+     });
+     this.resizeObserver.observe(this.container);
+ 
+-    // Observe all direct children for size changes
+-    for (const child of this.container.children) {
+-      if (child.nodeType === Node.ELEMENT_NODE) {
+-        this.resizeObserver.observe(child);
+-      }
++    // Local adaptation (patchwork-gallery): observe the lane items.
++    for (const child of getLayoutItems(this.container)) {
++      this.resizeObserver.observe(child);
+     }
+ 
+     // Mutation observer for dynamic content
+@@ -619,21 +664,25 @@
+         styles.rootFontSize,
+       ) || [containerRect.width];
+     } else {
++      // Local adaptation (patchwork-gallery): size rows against the
++      // container width, so horizontal is the vertical layout rotated
++      // (row count and row height mirror column count and column width).
+       this.lanes = calculateLaneSizes(
+         styles.gridTemplateRows,
+-        containerRect.height,
++        containerRect.width,
+         styles.rowGap,
+         styles.fontSize,
+         styles.rootFontSize,
+-      ) || [containerRect.height];
++      ) || [containerRect.width];
+     }
+ 
+     // Initialize lane positions (heights for vertical, widths for horizontal)
+     this.laneHeights = new Array(this.lanes.length).fill(0);
+ 
+-    // Get all direct children
+-    const items = Array.from(this.container.children).filter(
+-      (el) => el.nodeType === Node.ELEMENT_NODE && window.getComputedStyle(el).display !== "none",
++    // Local adaptation (patchwork-gallery): only `.wp-block-image` blocks,
++    // flattening `display: contents` editor wrappers.
++    const items = getLayoutItems(this.container).filter(
++      (el) => window.getComputedStyle(el).display !== "none",
+     );
+ 
+     // Separate explicitly placed items from auto-placed items
+@@ -661,8 +710,32 @@
+       this.placeAutoItem(element, itemStyles, styles);
+     }
+ 
+-    // Set container height
+-    const containerHeight = Math.max(...this.laneHeights);
++    // Local adaptation (patchwork-gallery): place the gallery caption as a
++    // full-width block below the lanes.
++    const caption = getGalleryCaption(this.container);
++    let captionBottom = 0;
++    if (caption) {
++      const lanesBottom = this.isVertical
++        ? Math.max(...this.laneHeights)
++        : this.lanes.reduce((sum, size) => sum + size, 0) +
++          Math.max(0, this.lanes.length - 1) * styles.rowGap;
++      const captionTop = lanesBottom > 0 ? lanesBottom + styles.rowGap : 0;
++      caption.style.position = "absolute";
++      caption.style.left = "0";
++      caption.style.top = `${captionTop}px`;
++      caption.style.width = `${containerRect.width}px`;
++      caption.style.height = "";
++      captionBottom = captionTop + caption.offsetHeight;
++    }
++
++    // Set container height. Vertical: the tallest lane holds the accumulated
++    // item heights. Horizontal: the stacked row heights (laneHeights hold
++    // accumulated widths there).
++    const lanesHeight = this.isVertical
++      ? Math.max(...this.laneHeights)
++      : this.lanes.reduce((sum, size) => sum + size, 0) +
++        Math.max(0, this.lanes.length - 1) * styles.rowGap;
++    const containerHeight = Math.max(lanesHeight, captionBottom);
+     const newMin = `${containerHeight}px`;
+     if (this.container.style.minHeight !== newMin) {
+       this.container.style.minHeight = newMin;
+@@ -818,15 +891,23 @@
+     this.container.style.display = "";
+     this.container.style.minHeight = "";
+ 
++    // Local adaptation (patchwork-gallery): reset the gallery caption.
++    const caption = getGalleryCaption(this.container);
++    if (caption) {
++      caption.style.position = "";
++      caption.style.left = "";
++      caption.style.top = "";
++      caption.style.width = "";
++      caption.style.height = "";
++    }
++
+     // Reset item styles
+-    for (const item of this.container.children) {
+-      if (item.nodeType === Node.ELEMENT_NODE) {
+-        item.style.position = "";
+-        item.style.left = "";
+-        item.style.top = "";
+-        item.style.width = "";
+-        item.style.height = "";
+-      }
++    for (const item of getLayoutItems(this.container)) {
++      item.style.position = "";
++      item.style.left = "";
++      item.style.top = "";
++      item.style.width = "";
++      item.style.height = "";
+     }
+   }
+ 
