@@ -1,0 +1,9 @@
+/*
+ * Editor-only: the lanes layout comes from style.css plus the polyfill
+ * (loaded into the canvas iframe via the `enqueue_block_assets` hook).
+ * Only the empty state gets an extra drop target here.
+ */
+
+.wp-block-gallery.pgallery-grid-lanes:has(> .block-editor-media-placeholder) {
+	border: 1px dashed currentcolor;
+}

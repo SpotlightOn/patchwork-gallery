@@ -5,7 +5,7 @@
  * Description:       Grid gallery plugin for WordPress.
  * Version:           0.1.0
  * Requires at least: 6.6
- * Requires PHP:      8.3
+ * Requires PHP:      8.4
  * Author:            svgforge
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
@@ -86,3 +86,77 @@ function render_mosaic_grid_gallery(string $block_content, array $block): string
 }
 // The hook name uses the block name with a slash: render_block_core/gallery.
 add_filter('render_block_core/gallery', __NAMESPACE__ . '\render_mosaic_grid_gallery', 10, 2);
+
+/**
+ * Applies the grid lanes layout to its Gallery block variation.
+ *
+ * @param string $block_content Rendered Gallery block.
+ * @param array  $block         Parsed Gallery block.
+ * @return string
+ */
+function render_grid_lanes_gallery(string $block_content, array $block): string
+{
+    $attributes = isset($block['attrs']) && is_array($block['attrs']) ? $block['attrs'] : [];
+    $layout = $attributes['layout'] ?? [];
+
+    if (
+        ($attributes['namespace'] ?? '') !== 'patchwork-gallery/grid-lanes'
+        || ! is_array($layout)
+        || ($layout['type'] ?? '') !== 'default'
+    ) {
+        return $block_content;
+    }
+
+    $processor = new \WP_HTML_Tag_Processor($block_content);
+
+    if (! $processor->next_tag()) {
+        return $block_content;
+    }
+
+    wp_enqueue_style(generate_block_asset_handle('patchwork-gallery/grid-lanes', 'style'));
+    wp_enqueue_script(generate_block_asset_handle('patchwork-gallery/grid-lanes', 'viewScript'));
+
+    $column_width = isset($attributes['columnWidth']) ? max(1, (int) $attributes['columnWidth']) : 220;
+    $gap = isset($attributes['gap']) ? max(0, (int) $attributes['gap']) : 16;
+    $style = $processor->get_attribute('style');
+    $style = is_string($style) ? trim($style) : '';
+
+    if ($style !== '' && ! str_ends_with($style, ';')) {
+        $style .= ';';
+    }
+
+    $processor->add_class('pgallery-grid-lanes');
+
+    // The polyfill parses these declarations verbatim, so the lane template
+    // and gap repeat the custom property values instead of using var().
+    $processor->set_attribute(
+        'style',
+        sprintf(
+            '%s--s:%dpx;--g:%dpx;display:grid-lanes;grid-template-columns:repeat(auto-fill, minmax(%dpx, 1fr));gap:%dpx;',
+            $style,
+            $column_width,
+            $gap,
+            $column_width,
+            $gap,
+        ),
+    );
+
+    return $processor->get_updated_html();
+}
+add_filter('render_block_core/gallery', __NAMESPACE__ . '\render_grid_lanes_gallery', 10, 2);
+
+/**
+ * Enqueues the grid lanes view script (polyfill starter) inside the iframed
+ * block editor canvas, where WordPress fires `enqueue_block_assets` while
+ * building the editor iframe assets.
+ */
+function enqueue_grid_lanes_editor_assets(): void
+{
+    if (! is_admin()) {
+        return;
+    }
+
+    wp_enqueue_style(generate_block_asset_handle('patchwork-gallery/grid-lanes', 'style'));
+    wp_enqueue_script(generate_block_asset_handle('patchwork-gallery/grid-lanes', 'viewScript'));
+}
+add_action('enqueue_block_assets', __NAMESPACE__ . '\enqueue_grid_lanes_editor_assets');

@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  grid-lanes-polyfill@1.1.1: 13e8438f1a2a9ebc68322ac09f94974ead0bdf45dad7a566d3c2c65041060d33
+
 importers:
 
   .:
@@ -187,6 +190,9 @@ importers:
       '@wordpress/i18n':
         specifier: ^7.4.1
         version: 7.4.1
+      grid-lanes-polyfill:
+        specifier: 1.1.1
+        version: 1.1.1(patch_hash=13e8438f1a2a9ebc68322ac09f94974ead0bdf45dad7a566d3c2c65041060d33)
       gsap:
         specifier: ^3.15.1
         version: 3.15.1
@@ -3898,6 +3904,9 @@ packages:
   gradient-parser@1.2.0:
     resolution: {integrity: sha512-6ABGa9CR7WR/0pAJicBy5SJkiikbFM6kf/JjykwX7x+t+s8ORWVnlbi6FkHeFFb36yWsjUpHqSYrygd7ofEUqA==}
     engines: {node: '>=0.10.0'}
+
+  grid-lanes-polyfill@1.1.1:
+    resolution: {integrity: sha512-URceubpdDhvy3LhyoUO4CR9P1V/TmgYFq1b2z3v/vt3yezl+vKWjILaaKDvFTbXNRls8LMu57Nk+lA5aqGhUww==}
 
   gsap@3.15.1:
     resolution: {integrity: sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==}
@@ -10908,6 +10917,8 @@ snapshots:
   graceful-fs@4.2.12: {}
 
   gradient-parser@1.2.0: {}
+
+  grid-lanes-polyfill@1.1.1(patch_hash=13e8438f1a2a9ebc68322ac09f94974ead0bdf45dad7a566d3c2c65041060d33): {}
 
   gsap@3.15.1: {}
 

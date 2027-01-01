@@ -3,5 +3,7 @@
 import './style.css';
 import './editor.css';
 import registerGalleryVariation from './mosaic-gallery';
+import registerGalleryEditorSettings from '../../editor-settings';
 
 registerGalleryVariation();
+registerGalleryEditorSettings();
